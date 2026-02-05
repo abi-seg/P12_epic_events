@@ -2,8 +2,9 @@ from sqlalchemy import Column, Integer, String
 from sqlalchemy.orm import relationship
 from .base import Base
 
+
 class Utilisateur(Base):
-    __tablename__ = 'utilisateurs'
+    __tablename__ = "utilisateurs"
 
     id = Column(Integer, primary_key=True)
     nom = Column(String(50), nullable=False)
@@ -13,8 +14,11 @@ class Utilisateur(Base):
 
     # Un commercial peut avoir plusieurs clients
     clients = relationship("Client", back_populates="commercial")
-    contrats = relationship("Contrat", back_populates = "commercial")
-    evenements = relationship("Evenement", back_populates = "support")
+    contrats = relationship("Contrat", back_populates="commercial")
+    evenements = relationship("Evenement", back_populates="support")
 
     def __repr__(self):
-        return f"<Utilisateur(nom={self.nom}, email={self.email}, role={self.role})>"
+        return f"<Utilisateur(nom={
+            self.nom}, email={
+            self.email}, role={
+            self.role})>"

@@ -2,13 +2,14 @@ from sqlalchemy import Column, Integer, String, DateTime, Text, ForeignKey
 from sqlalchemy.orm import relationship
 from .base import Base
 
+
 class Evenement(Base):
-    __tablename__ = 'evenements'
+    __tablename__ = "evenements"
 
     id = Column(Integer, primary_key=True)
 
-    contrat_id = Column(Integer, ForeignKey('contrats.id'))
-    support_id = Column(Integer, ForeignKey('utilisateurs.id'))
+    contrat_id = Column(Integer, ForeignKey("contrats.id"))
+    support_id = Column(Integer, ForeignKey("utilisateurs.id"))
 
     nom_client = Column(String(100))
     contact_client = Column(String(100))
